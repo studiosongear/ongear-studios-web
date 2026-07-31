@@ -1,0 +1,36 @@
+{
+  "folders": [
+    {
+      "name": "Ongear Studios",
+      "path": "."
+    },
+    {
+      "name": "Puntual",
+      "path": "../../APPS/CONTROL HORARIO"
+    },
+    {
+      "name": "Farm CEO Tycoon (Unity)",
+      "path": "../../Proyectos/MYSTORE_v2"
+    },
+    {
+      "name": "Cuanto Vale Mi PC",
+      "path": "../Tasador Componentes"
+    },
+    {
+      "name": "Tramites de Extranjeria",
+      "path": "../Tramites_Extranjeria"
+    }
+  ],
+  "settings": {
+    "files.exclude": {
+      "**/node_modules": true,
+      "**/dist": true,
+      "**/.next": true,
+      "**/Library": true,
+      "**/Temp": true,
+      "**/Logs": true,
+      "**/UserSettings": true,
+      "**/build": true
+    }
+  }
+}
