@@ -30,7 +30,7 @@ Comprobar que en el deploy aparecen:
 ## 4. Dominio y HTTPS
 
 - Conectar `www.ongearstudios.com` al proyecto.
-- Redirigir apex a `www` (ya contemplado en `_redirects`).
+- Redirigir apex a `www` con **Redirect Rules** de Cloudflare (en `_redirects` solo se permiten destinos relativos en este flujo de deploy).
 - Verificar certificado TLS activo.
 
 ## 5. Pruebas finales
