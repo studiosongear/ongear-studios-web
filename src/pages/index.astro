@@ -1,4 +1,9 @@
 ---
+import "../styles/fonts.css";
+
+const cfBeaconToken = import.meta.env.PUBLIC_CF_BEACON_TOKEN;
+const cfBeaconConfig = cfBeaconToken ? JSON.stringify({ token: cfBeaconToken }) : null;
+
 const projects = [
 	{
 		number: "01",
@@ -60,12 +65,69 @@ const projects = [
 		<meta property="og:title" content="Ongear Studios | Tecnología que convierte ideas en soluciones" />
 		<meta property="og:description" content="Creamos páginas web, aplicaciones, herramientas digitales y juegos con propósito." />
 		<meta property="og:url" content="https://www.ongearstudios.com/" />
-		<meta property="og:image" content="https://www.ongearstudios.com/icono-grande.png" />
+		<meta property="og:locale" content="es_ES" />
+		<meta property="og:image" content="https://www.ongearstudios.com/recursos/ongear-hero.png" />
+		<meta property="og:image:alt" content="Logo de Ongear Studios sobre fondo transparente" />
 		<meta property="og:site_name" content="Ongear Studios" />
 		<meta name="twitter:card" content="summary_large_image" />
 		<meta name="twitter:title" content="Ongear Studios | Tecnología que convierte ideas en soluciones" />
 		<meta name="twitter:description" content="Creamos páginas web, aplicaciones, herramientas digitales y juegos con propósito." />
-		<meta name="twitter:image" content="https://www.ongearstudios.com/icono-grande.png" />
+		<meta name="twitter:image" content="https://www.ongearstudios.com/recursos/ongear-hero.png" />
+		<meta name="twitter:image:alt" content="Logo de Ongear Studios sobre fondo transparente" />
+		{cfBeaconConfig && (
+			<script
+				defer
+				src="https://static.cloudflareinsights.com/beacon.min.js"
+				data-cf-beacon={cfBeaconConfig}
+			></script>
+		)}
+		<script type="application/ld+json">
+			{
+				"@context": "https://schema.org",
+				"@graph": [
+					{
+						"@type": "Organization",
+						"@id": "https://www.ongearstudios.com/#organization",
+						"name": "Ongear Studios",
+						"url": "https://www.ongearstudios.com/",
+						"logo": "https://www.ongearstudios.com/recursos/ongear-hero.png",
+						"email": "mailto:studios.ongear@gmail.com",
+						"description": "Estudio digital independiente que crea webs, apps, herramientas y juegos con propósito.",
+						"address": {
+							"@type": "PostalAddress",
+							"addressLocality": "León",
+							"addressCountry": "ES"
+						}
+					},
+					{
+						"@type": "WebSite",
+						"@id": "https://www.ongearstudios.com/#website",
+						"url": "https://www.ongearstudios.com/",
+						"name": "Ongear Studios",
+						"inLanguage": "es-ES",
+						"publisher": {
+							"@id": "https://www.ongearstudios.com/#organization"
+						}
+					},
+					{
+						"@type": "ProfessionalService",
+						"@id": "https://www.ongearstudios.com/#service",
+						"name": "Ongear Studios",
+						"url": "https://www.ongearstudios.com/",
+						"areaServed": "ES",
+						"serviceType": [
+							"Diseño web",
+							"Desarrollo web",
+							"Desarrollo de aplicaciones",
+							"Herramientas digitales"
+						],
+						"provider": {
+							"@id": "https://www.ongearstudios.com/#organization"
+						}
+					}
+				]
+			}
+		</script>
 		<title>Ongear Studios | Tecnología que convierte ideas en soluciones</title>
 	</head>
 	<body>
@@ -85,6 +147,8 @@ const projects = [
 				<a href="#projects">Proyectos</a>
 				<a href="#services">Servicios</a>
 				<a href="#about">El estudio</a>
+				<a href="/privacidad">Privacidad</a>
+				<a href="/cookies">Cookies</a>
 				<a class="nav-contact" href="mailto:studios.ongear@gmail.com">Contacto <span>↗</span></a>
 			</nav>
 		</header>
@@ -108,7 +172,7 @@ const projects = [
 				<div class="hero-art" aria-label="Icono de Ongear Studios">
 					<div class="art-ring ring-one"></div>
 					<div class="art-ring ring-two"></div>
-					<img src="/icono-grande.png" alt="Engranaje en llamas de Ongear Studios" />
+					<img src="/recursos/ongear-hero.png" alt="Engranaje en llamas de Ongear Studios" width="640" height="640" loading="eager" decoding="async" fetchpriority="high" />
 					<span class="art-label label-top">BUILD / SHIP / REPEAT</span>
 					<span class="art-label label-bottom">DIGITAL PRODUCTS — 01</span>
 				</div>
@@ -129,7 +193,7 @@ const projects = [
 							<div class="project-card__inner">
 								{project.image && (
 									<div class="project-card__image-wrap">
-										<img class="project-image" src={project.image} alt={`Vista del proyecto ${project.name}`} />
+										<img class="project-image" src={project.image} alt={`Vista del proyecto ${project.name}`} width="1200" height="630" loading="lazy" decoding="async" />
 									</div>
 								)}
 								<div class="project-top">
@@ -189,13 +253,13 @@ const projects = [
 
 			<section class="section shell future" id="about">
 				<div class="section-heading"><div><p class="eyebrow">03 / Lo que viene</p><h2>El siguiente<br /><em>capítulo.</em></h2></div><p class="section-note">Nuevas soluciones en construcción para autónomos, empresas y personas que necesitan avanzar con orden.</p></div>
-				<div class="future-grid"><article><span>05</span><h3>Facturación + gastos</h3><p>Una solución legal y sencilla para autónomos en España.</p><small>EN DESARROLLO</small></article></div>
+				<div class="future-grid"><article><span>03</span><h3>Facturación + gastos</h3><p>Una solución legal y sencilla para autónomos en España.</p><small>EN DESARROLLO</small></article></div>
 			</section>
 
-			<section class="contact shell" id="contact"><div><p class="eyebrow">04 / Contacto</p><h2>¿Qué vamos<br />a construir?</h2></div><div class="contact-copy"><p>Cuéntanos qué necesitas. Una web, una herramienta o una idea todavía en bruto.</p><a class="email-link" href="mailto:studios.ongear@gmail.com">studios.ongear@gmail.com <span>↗</span></a></div></section>
+			<section class="contact shell" id="contact"><div><p class="eyebrow">04 / Contacto</p><h2>¿Qué vamos<br />a construir?</h2></div><div class="contact-copy"><p>Cuéntanos qué necesitas. Una web, una herramienta o una idea todavía en bruto.</p><a class="email-link" href="mailto:studios.ongear@gmail.com">studios.ongear@gmail.com <span>↗</span></a><p class="legal-note">Consulta también <a href="/privacidad">Política de privacidad</a>, <a href="/cookies">Política de cookies</a> y <a href="/aviso-legal">Aviso legal</a>.</p></div></section>
 		</main>
 
-		<footer class="site-footer shell"><span>© 2026 Ongear Studios</span><span>León, España</span><span>Hecho con intención.</span></footer>
+		<footer class="site-footer shell"><span>© 2026 Ongear Studios</span><span>León, España</span><div class="footer-links"><a href="/aviso-legal">Aviso legal</a><a href="/privacidad">Privacidad</a><a href="/cookies">Cookies</a></div></footer>
 		<script>
 			const toggle = document.querySelector('[data-menu-toggle]');
 			const nav = document.querySelector('[data-mobile-nav]');
@@ -223,7 +287,6 @@ const projects = [
 </html>
 
 <style>
-	@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap');
 	:global(*) { box-sizing: border-box; }
 	:global(html) { scroll-behavior: smooth; }
 	:global(body) { margin: 0; background: #0b0b0b; color: #f4f0e8; font-family: 'DM Sans', sans-serif; }
@@ -241,31 +304,16 @@ const projects = [
 	.ticker { border-bottom: 1px solid #282724; border-top: 1px solid #282724; overflow: hidden; white-space: nowrap; }.ticker-track { align-items: center; animation: slide 24s linear infinite; color: #817d77; display: flex; font-family: 'Space Grotesk', sans-serif; font-size: 12px; letter-spacing: .22em; width: max-content; }.ticker-group { align-items: center; display: flex; flex: 0 0 100vw; gap: 35px; justify-content: space-around; padding: 20px 35px; }.ticker i { color: #f25524; font-style: normal; }@keyframes slide { to { transform: translate3d(-50%, 0, 0); } }
 	.section { padding: 145px 0; }.section-heading { align-items: end; display: flex; justify-content: space-between; margin-bottom: 57px; }.section-heading h2, .service-band h2 { font-size: clamp(42px, 5vw, 67px); line-height: .96; }.section-note { color: #8f8b85; font-size: 14px; line-height: 1.6; margin: 0 0 3px; max-width: 295px; }.project-grid { display: grid; gap: 14px; grid-template-columns: repeat(3, 1fr); }.project-card { border: 1px solid #2f2d2a; display: flex; flex-direction: column; min-height: 380px; padding: 22px; transition: border-color .25s, transform .25s; }.project-card:hover { border-color: #f25524; transform: translateY(-6px); }.project-card.teal:hover { border-color: #59d2bd; }.project-card.ice:hover { border-color: #8ec7dd; }.project-top { display: flex; justify-content: space-between; }.project-number { color: #5f5b56; font-family: 'Space Grotesk', sans-serif; font-size: 12px; }.status { color: #8f8b85; font-size: 10px; }.status span { background: #f25524; border-radius: 50%; display: inline-block; height: 5px; margin-right: 6px; width: 5px; }.teal .status span { background: #59d2bd; }.project-body { margin-top: auto; }.project-tag { color: #f25524; font-size: 10px; letter-spacing: .13em; text-transform: uppercase; }.teal .project-tag { color: #59d2bd; }.ice .project-tag { color: #8ec7dd; }.project-body h3 { font-size: 33px; margin: 15px 0 13px; }.project-body > p:last-child { color: #918d87; font-size: 13px; line-height: 1.55; margin: 0; max-width: 260px; }.card-link { align-items: center; background: rgba(242,85,36,.08); border: 1px solid rgba(242,85,36,.45); color: #f4f0e8; display: inline-flex; font-size: 13px; font-weight: 600; justify-content: space-between; margin-top: 26px; min-height: 48px; padding: 12px 15px; transition: transform .2s ease, background .2s ease, border-color .2s ease; width: 100%; }.card-link:hover, .card-link:focus-visible { background: rgba(242,85,36,.18); border-color: #f25524; transform: translateY(-2px); }.card-link span { float: none; margin-left: 10px; }
 	.project-image { display: block; height: 92px; margin: -8px 0 20px; object-fit: contain; object-position: left center; width: 100%; }.project-card:has(.project-image) { min-height: 430px; }.project-links { display: grid; gap: 14px; grid-template-columns: 1fr 1fr; }.project-links .card-link { margin-top: 26px; }.planned-domain { align-self: end; border-top: 1px solid #2f2d2a; color: #817d77; font-size: 10px; grid-column: 1 / -1; letter-spacing: .04em; padding-top: 15px; }.coral .project-tag { color: #e88779; }.coral:hover { border-color: #e88779; }
-	.tools-showcase { padding: 34px 0 100px; display: grid; gap: 32px; }
-	.tools-showcase__lead { max-width: 760px; display: grid; gap: 12px; }
-	.tools-showcase__lead h2 { font-size: clamp(30px, 3.2vw, 44px); line-height: 1.05; margin: 0; letter-spacing: -0.04em; }
-	.tools-showcase__lead p:last-child { color: #9b958f; font-size: 16px; line-height: 1.7; margin: 0; max-width: 640px; }
-	.tools-showcase__wrap { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 20px; align-items: stretch; }
-	.tools-showcase__main, .tools-showcase__item { border: 1px solid #2f2d2a; border-radius: 24px; background: linear-gradient(145deg, rgba(255,255,255,0.035), rgba(255,255,255,0.01)); padding: 24px; }
-	.tools-showcase__main { display: flex; flex-direction: column; gap: 16px; min-height: 100%; }
-	.tools-showcase__badge { width: fit-content; padding: 7px 10px; border-radius: 999px; background: rgba(242, 85, 36, 0.12); color: #f25524; font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; }
-	.tools-showcase__main h3 { font-size: 24px; margin: 0; line-height: 1.2; }
-	.tools-showcase__main p { color: #9b958f; font-size: 15px; line-height: 1.7; margin: 0; }
-	.tools-showcase__points { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
-	.tools-showcase__points li { color: #f4f0e8; font-size: 15px; display: flex; align-items: center; gap: 8px; }
-	.tools-showcase__points li::before { content: "•"; color: #f25524; font-size: 18px; line-height: 1; }
-	.tools-showcase__main a, .tools-showcase__item a { margin-top: auto; color: #f4f0e8; font-size: 13px; letter-spacing: 0.04em; display: inline-flex; align-items: center; gap: 6px; width: fit-content; }
-	.tools-showcase__main a span, .tools-showcase__item a span { color: #f25524; }
-	.tools-showcase__side { display: grid; gap: 16px; }
-	.tools-showcase__item { display: flex; flex-direction: column; gap: 10px; min-height: 0; }
-	.tools-showcase__item--accent { background: radial-gradient(circle at top left, rgba(242, 85, 36, 0.16), transparent 36%), linear-gradient(145deg, rgba(255,255,255,0.04), rgba(255,255,255,0.01)); }
-	.tools-showcase__kicker { color: #f25524; font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; }
-	.tools-showcase__item h4 { font-size: 20px; margin: 0; line-height: 1.25; }
-	.tools-showcase__item p { color: #9b958f; font-size: 14px; line-height: 1.7; margin: 0; }
+	.project-tools-grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 14px; margin-top: 14px; }
+	.tool-card { border: 1px solid #2f2d2a; background: linear-gradient(145deg, rgba(255,255,255,.03), rgba(255,255,255,.01)); padding: 24px; min-height: 170px; display: flex; flex-direction: column; justify-content: center; }
+	.tool-card--main { background: radial-gradient(circle at top left, rgba(242, 85, 36, 0.18), transparent 42%), linear-gradient(145deg, rgba(255,255,255,.04), rgba(255,255,255,.01)); }
+	.tool-kicker { color: #f25524; font-size: 11px; letter-spacing: .15em; text-transform: uppercase; margin: 0 0 10px; }
+	.tool-card h4 { font-family: 'Space Grotesk', sans-serif; font-size: 24px; letter-spacing: -.03em; margin: 0 0 12px; }
+	.tool-card p { color: #9b958f; font-size: 14px; line-height: 1.65; margin: 0; }
 	.service-band { background: #eee9df; color: #111110; padding: 115px 0; }.service-layout { display: grid; gap: 80px; grid-template-columns: 1.1fr .9fr; }.service-band .eyebrow { color: #77736c; }.service-band h2 em { color: #d94b22; }.service-content > p { font-size: 20px; line-height: 1.35; margin: 0 0 36px; max-width: 450px; }.service-content ul { border-top: 1px solid #c8c2b8; list-style: none; margin: 0 0 33px; padding: 0; }.service-content li { border-bottom: 1px solid #c8c2b8; font-size: 13px; padding: 13px 0; }.service-content li::before { color: #d94b22; content: '↗'; margin-right: 12px; }.button-light { background: #111110; color: #eee9df; }.button-light span { color: #f25524; }
 	.future { padding-bottom: 130px; }.future-grid { border-top: 1px solid #2f2d2a; display: grid; grid-template-columns: 1fr 1fr; }.future-grid article { min-height: 230px; padding: 24px 20px 20px 0; }.future-grid article + article { border-left: 1px solid #2f2d2a; padding-left: 35px; }.future-grid span { color: #f25524; font-family: 'Space Grotesk', sans-serif; font-size: 12px; }.future-grid h3 { font-size: 29px; margin: 50px 0 10px; }.future-grid p { color: #8f8b85; font-size: 13px; margin: 0; }.future-grid small { color: #5e5b57; display: block; font-size: 9px; letter-spacing: .16em; margin-top: 28px; }
 	.contact { align-items: end; border-top: 1px solid #2f2d2a; display: flex; justify-content: space-between; padding: 115px 0 140px; }.contact h2 { font-size: clamp(51px, 6vw, 82px); line-height: .9; }.contact-copy { max-width: 310px; }.contact-copy p { color: #96918a; font-size: 15px; line-height: 1.55; margin: 0 0 25px; }.email-link { border-bottom: 1px solid #f25524; display: inline-block; font-family: 'Space Grotesk', sans-serif; font-size: 15px; padding-bottom: 8px; }.site-footer { border-top: 1px solid #2f2d2a; color: #615e59; display: flex; font-size: 10px; justify-content: space-between; letter-spacing: .08em; padding: 24px 0 28px; text-transform: uppercase; }
-	@media (max-width: 760px) { .shell { width: min(100% - 38px, 550px); } .menu-toggle { display: inline-flex; } .site-nav { background: rgba(11, 11, 11, 0.96); border: 1px solid #2f2d2a; border-radius: 20px; box-shadow: 0 14px 50px rgba(0,0,0,.35); flex-direction: column; gap: 0; inset: calc(100% + 12px) 0 auto auto; padding: 16px; position: absolute; right: 0; transform: translateY(-8px); transition: opacity .2s ease, transform .2s ease; width: min(280px, calc(100vw - 38px)); z-index: 20; opacity: 0; pointer-events: none; } .site-nav.is-open { opacity: 1; pointer-events: auto; transform: translateY(0); } .site-nav a { border-bottom: 1px solid #2f2d2a; color: #f4f0e8; padding: 12px 0; width: 100%; } .site-nav a:last-child { border-bottom: 0; } .site-nav .nav-contact { border: 1px solid #383633; margin-top: 4px; text-align: center; } body.menu-open { overflow: hidden; } .hero { display: block; min-height: auto; padding: 65px 0 55px; }.hero-intro { font-size: 15px; }.hero-actions { align-items: flex-start; flex-direction: column; gap: 22px; }.hero-highlights { margin-top: 18px; }.hero-highlights span { font-size: 9px; padding: 7px 10px; }.hero-art { height: 375px; margin-top: 25px; }.hero-art img { max-height: 315px; width: 315px; }.ring-one { height: 320px; width: 320px; }.ring-two { height: 380px; width: 380px; }.label-top { right: 0; top: 20px; }.label-bottom { bottom: 10px; left: 0; }.section { padding: 90px 0; }.section-heading { align-items: flex-start; flex-direction: column; gap: 27px; margin-bottom: 35px; }.project-grid, .service-layout, .future-grid, .tools-showcase__wrap { grid-template-columns: 1fr; }.project-card { min-height: 330px; }.project-links { grid-template-columns: 1fr; }.service-band { padding: 80px 0; }.service-layout { gap: 45px; }.service-content > p { font-size: 18px; }.future-grid article + article { border-left: 0; border-top: 1px solid #2f2d2a; padding-left: 0; }.contact { align-items: flex-start; flex-direction: column; gap: 45px; padding: 85px 0 100px; }.site-footer { flex-wrap: wrap; gap: 14px; } }
+	@media (max-width: 760px) { .shell { width: min(100% - 38px, 550px); } .menu-toggle { display: inline-flex; } .site-nav { background: rgba(11, 11, 11, 0.96); border: 1px solid #2f2d2a; border-radius: 20px; box-shadow: 0 14px 50px rgba(0,0,0,.35); flex-direction: column; gap: 0; inset: calc(100% + 12px) 0 auto auto; padding: 16px; position: absolute; right: 0; transform: translateY(-8px); transition: opacity .2s ease, transform .2s ease; width: min(280px, calc(100vw - 38px)); z-index: 20; opacity: 0; pointer-events: none; } .site-nav.is-open { opacity: 1; pointer-events: auto; transform: translateY(0); } .site-nav a { border-bottom: 1px solid #2f2d2a; color: #f4f0e8; padding: 12px 0; width: 100%; } .site-nav a:last-child { border-bottom: 0; } .site-nav .nav-contact { border: 1px solid #383633; margin-top: 4px; text-align: center; } body.menu-open { overflow: hidden; } .hero { display: block; min-height: auto; padding: 65px 0 55px; }.hero-intro { font-size: 15px; }.hero-actions { align-items: flex-start; flex-direction: column; gap: 22px; }.hero-highlights { margin-top: 18px; }.hero-highlights span { font-size: 9px; padding: 7px 10px; }.hero-art { height: 375px; margin-top: 25px; }.hero-art img { max-height: 315px; width: 315px; }.ring-one { height: 320px; width: 320px; }.ring-two { height: 380px; width: 380px; }.label-top { right: 0; top: 20px; }.label-bottom { bottom: 10px; left: 0; }.section { padding: 90px 0; }.section-heading { align-items: flex-start; flex-direction: column; gap: 27px; margin-bottom: 35px; }.project-grid, .service-layout, .future-grid, .project-tools-grid { grid-template-columns: 1fr; }.project-card { min-height: 330px; }.project-links { grid-template-columns: 1fr; }.service-band { padding: 80px 0; }.service-layout { gap: 45px; }.service-content > p { font-size: 18px; }.future-grid article + article { border-left: 0; border-top: 1px solid #2f2d2a; padding-left: 0; }.contact { align-items: flex-start; flex-direction: column; gap: 45px; padding: 85px 0 100px; }.site-footer { flex-wrap: wrap; gap: 14px; } }
 	.hero-art img { animation: logo-float 6s ease-in-out infinite; }
 	.ring-one { animation: ring-spin 18s linear infinite; }
 	.ring-two { animation: ring-spin-reverse 25s linear infinite; }
@@ -274,5 +322,10 @@ const projects = [
 	@keyframes logo-float { 0%, 100% { transform: translateY(0) rotate(-5deg); } 50% { transform: translateY(-12px) rotate(-2deg); } }
 	@keyframes ring-spin { to { transform: rotate(360deg); } }
 	@keyframes ring-spin-reverse { to { transform: rotate(-360deg); } }
+	.legal-note { color: #817d77; font-size: 12px; margin: 14px 0 0; }
+	.legal-note a { color: #d6d1c9; border-bottom: 1px solid #4a4844; }
+	.footer-links { display: inline-flex; gap: 16px; }
+	.footer-links a { color: #8f8b85; transition: color .2s ease; }
+	.footer-links a:hover { color: #f4f0e8; }
 	@media (prefers-reduced-motion: reduce) { .hero-art img, .ring-one, .ring-two, .ticker-track { animation: none; } }
 </style>

@@ -1,4 +1,4 @@
-# Ongear Studios
+﻿# Ongear Studios
 
 Web corporativa y portfolio de Ongear Studios, un estudio digital independiente ubicado en Leon, Espana.
 
@@ -37,7 +37,7 @@ La marca combina productos propios y servicios para terceros. Su comunicacion de
 - Animaciones sutiles que aporten vida sin distraer.
 - Diseno responsive para escritorio, tablet y movil.
 
-La web utiliza las tipografias `Space Grotesk` y `DM Sans`, cargadas desde Google Fonts.
+La web utiliza las tipografias `Space Grotesk` y `DM Sans`, autoalojadas con `@fontsource`.
 
 ## Productos y proyectos
 
@@ -103,23 +103,29 @@ Dominio previsto: `TramitesEuropa.com`. El dominio esta disponible, pero todavia
 - Hero con mensaje de marca, llamada a la accion e icono principal.
 - Secciones de proyectos, servicios web, proximos productos, estudio y contacto.
 - Tarjeta de Puntual integrada sin duplicar su landing.
-- Enlaces de Puntual a la landing y al panel.
-- Recursos de Puntual copiados al directorio publico.
+- Enlaces oficiales de Puntual, Farm CEO Tycoon y Cuanto Vale Mi PC integrados.
+- Capturas/miniaturas reales de productos en tarjetas de proyectos.
 - Cinta animada de categorias `WEB`, `APPS`, `TOOLS` y `GAMES`.
 - Movimiento suave del logo principal y de los anillos decorativos.
 - Soporte responsive para movil y escritorio.
 - Soporte para `prefers-reduced-motion`.
+- SEO tecnico base implementado: `robots.txt`, `sitemap.xml` y datos estructurados JSON-LD.
+- Archivos base de Cloudflare Pages listos: `_headers` y `_redirects`.
+- Tipografias autoalojadas con `@fontsource` (sin peticiones a Google Fonts).
+- Integracion opcional de Cloudflare Web Analytics via variable de entorno publica.
+- Paginas legales minimas publicadas: `/aviso-legal` y `/privacidad`.
+- Politica de cookies publicada en `/cookies`.
+- Metadatos sociales reforzados (`og:locale` y textos alternativos para imagen social).
 - Compilacion de produccion validada con `npm run build`.
 
 ### Pendiente
 
 - Anadir paginas individuales o casos de estudio solo cuando sean necesarios.
-- Enlazar los destinos oficiales de Farm CEO Tycoon y Cuanto Vale Mi PC.
-- Anadir capturas reales, videos y material adicional de cada producto.
+- Anadir videos y/o microanimaciones de producto cuando haya material final.
 - Revisar y completar la informacion legal de Puntual antes de publicar afirmaciones normativas.
-- Definir redes sociales, politica de privacidad, aviso legal y cookies cuando corresponda.
-- Configurar dominio y despliegue de produccion.
-- Anadir SEO avanzado, Open Graph, sitemap y analitica respetuosa con la privacidad.
+- Definir redes sociales cuando corresponda.
+- Configurar dominio y despliegue de produccion en Cloudflare Pages.
+- Activar token real de analitica en Cloudflare Pages (`PUBLIC_CF_BEACON_TOKEN`).
 - Incorporar formulario de contacto si el correo directo deja de ser suficiente.
 
 ## Recursos
@@ -129,9 +135,17 @@ Los recursos originales se conservan en `Recursos/`.
 Los recursos utilizados por la web se sirven desde `public/recursos/`:
 
 - `public/recursos/ongearstudios-icono.png`: icono corporativo.
+- `public/recursos/ongear-hero.png`: version optimizada (transparente) para el hero principal.
 - `public/recursos/puntual-graphic.png`: grafico de Puntual.
 - `public/recursos/puntual-icono.png`: icono de la aplicacion Puntual.
-- `public/icono-grande.png`: copia anterior utilizada actualmente por el hero y el favicon.
+- `public/recursos/farm-ceo-tycoon-cover.png`: miniatura de Farm CEO Tycoon.
+- `public/recursos/cuantovalemipc.png`: captura para la tarjeta de Cuanto Vale Mi PC.
+- `public/icono-grande.png`: icono corporativo usado para favicon.
+- `public/robots.txt`: reglas de rastreo para buscadores.
+- `public/sitemap.xml`: mapa del sitio para indexacion.
+- `public/_headers`: cabeceras de seguridad y politica CSP para Cloudflare Pages.
+- `public/_redirects`: redirecciones canonicas para Cloudflare Pages.
+- `.env.example`: variables de entorno del proyecto (incluye `PUBLIC_CF_BEACON_TOKEN`).
 
 ## Estructura actual
 
@@ -140,19 +154,46 @@ Los recursos utilizados por la web se sirven desde `public/recursos/`:
 |- Recursos/
 |  |- ongearstudios_icono.png
 |  |- puntual_graphic.png
-|  `- puntual_icono.png
+|  |- puntual_icono.png
+|  `- cuantovalemipc.png
 |- public/
 |  |- recursos/
 |  |  |- ongearstudios-icono.png
+|  |  |- ongear-hero.png
 |  |  |- puntual-graphic.png
-|  |  `- puntual-icono.png
+|  |  |- puntual-icono.png
+|  |  |- farm-ceo-tycoon-cover.png
+|  |  `- cuantovalemipc.png
+|  |- _headers
+|  |- _redirects
+|  |- robots.txt
+|  |- sitemap.xml
 |  `- icono-grande.png
 |- src/
-|  `- pages/
-|     `- index.astro
+|  |- pages/
+|  |  |- index.astro
+|  |  |- aviso-legal.astro
+|  |  |- cookies.astro
+|  |  `- privacidad.astro
+|  `- styles/
+|     `- fonts.css
 |- package.json
+|- .env.example
 `- README.md
 ```
+
+## Despliegue en Cloudflare Pages (checklist rapido)
+
+1. Crear proyecto en Cloudflare Pages conectado al repositorio de GitHub.
+2. Configurar build:
+	- Build command: `npm run build`
+	- Build output directory: `dist`
+3. En Variables de entorno (Production/Preview), definir si quieres analitica:
+	- `PUBLIC_CF_BEACON_TOKEN=<tu_token_publico>`
+4. Verificar en el deploy que se publican `robots.txt`, `sitemap.xml`, `_headers` y `_redirects`.
+5. Apuntar el dominio y activar HTTPS.
+
+Si `PUBLIC_CF_BEACON_TOKEN` queda vacio, la web no inyecta ningun script de analitica.
 
 ## Desarrollo local
 
