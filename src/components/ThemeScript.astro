@@ -1,0 +1,21 @@
+---
+// Debe ir en el <head>, antes de pintar: fija data-theme para evitar el
+// destello de tema equivocado al cargar.
+---
+
+<script is:inline>
+	(function () {
+		var root = document.documentElement;
+		var pref = "system";
+		try {
+			pref = localStorage.getItem("theme") || "system";
+		} catch (e) {}
+		var dark =
+			pref === "dark" ||
+			(pref === "system" && window.matchMedia("(prefers-color-scheme: dark)").matches);
+		root.dataset.theme = dark ? "dark" : "light";
+		root.dataset.themePref = pref;
+		var meta = document.querySelector('meta[name="theme-color"]');
+		if (meta) meta.setAttribute("content", dark ? "#262320" : "#e9e6e0");
+	})();
+</script>

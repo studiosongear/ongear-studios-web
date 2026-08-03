@@ -1,0 +1,123 @@
+---
+const options = [
+	{ value: "light", label: "Tema claro" },
+	{ value: "system", label: "Tema del sistema" },
+	{ value: "dark", label: "Tema oscuro" },
+];
+---
+
+<div class="theme-toggle" role="group" aria-label="Tema de la página">
+	{options.map((option) => (
+		<button type="button" data-theme-opt={option.value} aria-pressed="false" title={option.label}>
+			<span class="sr-only">{option.label}</span>
+			{option.value === "light" && (
+				<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+					<circle cx="12" cy="12" r="4.2" />
+					<path d="M12 2.6v2.2M12 19.2v2.2M2.6 12h2.2M19.2 12h2.2M5.4 5.4l1.5 1.5M17.1 17.1l1.5 1.5M18.6 5.4l-1.5 1.5M6.9 17.1l-1.5 1.5" />
+				</svg>
+			)}
+			{option.value === "system" && (
+				<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+					<rect x="3" y="4.5" width="18" height="12" rx="2" />
+					<path d="M9 20.5h6" />
+				</svg>
+			)}
+			{option.value === "dark" && (
+				<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+					<path d="M20 14.2A8.2 8.2 0 0 1 9.8 4a8.4 8.4 0 1 0 10.2 10.2z" />
+				</svg>
+			)}
+		</button>
+	))}
+</div>
+
+<script>
+	const root = document.documentElement;
+	const buttons = document.querySelectorAll<HTMLButtonElement>("[data-theme-opt]");
+	const media = window.matchMedia("(prefers-color-scheme: dark)");
+	const meta = document.querySelector('meta[name="theme-color"]');
+
+	const readPref = () => {
+		try {
+			return localStorage.getItem("theme") || "system";
+		} catch {
+			return "system";
+		}
+	};
+
+	const apply = (pref: string) => {
+		const dark = pref === "dark" || (pref === "system" && media.matches);
+		root.dataset.theme = dark ? "dark" : "light";
+		root.dataset.themePref = pref;
+		if (meta) meta.setAttribute("content", dark ? "#262320" : "#e9e6e0");
+		buttons.forEach((button) => {
+			button.setAttribute("aria-pressed", String(button.dataset.themeOpt === pref));
+		});
+	};
+
+	buttons.forEach((button) => {
+		button.addEventListener("click", () => {
+			const pref = button.dataset.themeOpt ?? "system";
+			try {
+				localStorage.setItem("theme", pref);
+			} catch {}
+			apply(pref);
+		});
+	});
+
+	media.addEventListener("change", () => {
+		if (readPref() === "system") apply("system");
+	});
+
+	apply(readPref());
+</script>
+
+<style>
+	.theme-toggle {
+		display: inline-flex;
+		gap: 4px;
+		padding: 4px;
+		border-radius: 14px;
+		box-shadow: var(--shadow-in);
+	}
+	.theme-toggle button {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		width: 32px;
+		height: 32px;
+		padding: 0;
+		border: 0;
+		border-radius: 10px;
+		background: transparent;
+		color: var(--muted);
+		cursor: pointer;
+		transition: color 0.2s ease, box-shadow 0.2s ease;
+	}
+	.theme-toggle button:hover { color: var(--ink); }
+	.theme-toggle button[aria-pressed="true"] {
+		color: var(--accent-text);
+		box-shadow: var(--shadow-out-sm);
+	}
+	.theme-toggle svg {
+		width: 17px;
+		height: 17px;
+		fill: none;
+		stroke: currentColor;
+		stroke-width: 1.8;
+		stroke-linecap: round;
+		stroke-linejoin: round;
+	}
+	.sr-only {
+		position: absolute;
+		width: 1px;
+		height: 1px;
+		overflow: hidden;
+		clip: rect(0 0 0 0);
+		clip-path: inset(50%);
+		white-space: nowrap;
+	}
+	@media (prefers-reduced-motion: reduce) {
+		.theme-toggle button { transition: none; }
+	}
+</style>

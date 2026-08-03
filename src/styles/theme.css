@@ -1,0 +1,118 @@
+/* Tokens de tema. El neumorfismo depende de dos sombras opuestas sobre un
+   fondo intermedio: en claro la luz es casi blanca; en oscuro la sombra manda
+   y la luz queda como un reflejo muy tenue. */
+
+:root {
+	--bg: #e9e6e0;
+	--ink: #2f2c27;
+	--muted: #615c53;
+	--accent: #e8622c;
+	--accent-hover: #d1551f;
+	--on-accent: #fff;
+	/* El naranja de marca sobre el beige se queda en 3:1, insuficiente para
+	   texto pequeño (WCAG AA pide 4,5:1). Estas dos variantes son solo para
+	   texto y bordes de foco; el color de marca sigue en fondos y gráficos. */
+	--accent-text: #a8410c;
+	--accent-text-hover: #8f3708;
+	--mono-ink: #7d5638;
+	--footer-ink: #635e55;
+	--hairline: rgba(0, 0, 0, 0.07);
+	--rule: rgba(97, 92, 83, 0.35);
+
+	--sh-dark: rgba(163, 157, 147, 0.5);
+	--sh-light: rgba(255, 255, 255, 0.85);
+	--sh-light-in: rgba(255, 255, 255, 0.8);
+	--sh-accent-dark: rgba(197, 84, 32, 0.4);
+	--sh-accent-light: rgba(255, 178, 138, 0.3);
+
+	--pattern-a: rgba(232, 98, 44, 0.07);
+	--pattern-b: rgba(232, 98, 44, 0.13);
+	--accent-glow: rgba(197, 84, 32, 0.24);
+
+	--shell: 1320px;
+}
+
+:root[data-theme="dark"] {
+	--bg: #262320;
+	--ink: #f2eee7;
+	--muted: #a9a299;
+	--accent: #f2703a;
+	--accent-hover: #ff8455;
+	--on-accent: #1e1a16;
+	/* Sobre el fondo oscuro el naranja ya pasa de sobra: no hace falta variante. */
+	--accent-text: #f2703a;
+	--accent-text-hover: #ff8455;
+	--mono-ink: #c69368;
+	--footer-ink: #968f85;
+	--hairline: rgba(0, 0, 0, 0.35);
+	--rule: rgba(242, 238, 231, 0.25);
+
+	--sh-dark: rgba(0, 0, 0, 0.55);
+	--sh-light: rgba(255, 255, 255, 0.055);
+	--sh-light-in: rgba(255, 255, 255, 0.05);
+	--sh-accent-dark: rgba(0, 0, 0, 0.5);
+	--sh-accent-light: rgba(255, 150, 100, 0.18);
+
+	--pattern-a: rgba(242, 112, 58, 0.08);
+	--pattern-b: rgba(242, 112, 58, 0.15);
+	--accent-glow: rgba(242, 112, 58, 0.28);
+}
+
+/* Sin JS no hay data-theme: se respeta la preferencia del sistema. */
+@media (prefers-color-scheme: dark) {
+	:root:not([data-theme]) {
+		--bg: #262320;
+		--ink: #f2eee7;
+		--muted: #a9a299;
+		--accent: #f2703a;
+		--accent-hover: #ff8455;
+		--on-accent: #1e1a16;
+		--accent-text: #f2703a;
+		--accent-text-hover: #ff8455;
+		--mono-ink: #c69368;
+		--footer-ink: #968f85;
+		--hairline: rgba(0, 0, 0, 0.35);
+		--rule: rgba(242, 238, 231, 0.25);
+		--sh-dark: rgba(0, 0, 0, 0.55);
+		--sh-light: rgba(255, 255, 255, 0.055);
+		--sh-light-in: rgba(255, 255, 255, 0.05);
+		--sh-accent-dark: rgba(0, 0, 0, 0.5);
+		--sh-accent-light: rgba(255, 150, 100, 0.18);
+		--pattern-a: rgba(242, 112, 58, 0.08);
+		--pattern-b: rgba(242, 112, 58, 0.15);
+		--accent-glow: rgba(242, 112, 58, 0.28);
+	}
+}
+
+/* Sombras compuestas: se resuelven en el punto de uso, así que basta con
+   redefinir --sh-* arriba para que todo el relieve cambie de tema. */
+:root {
+	--shadow-out: 8px 8px 16px var(--sh-dark), -8px -8px 16px var(--sh-light);
+	--shadow-out-sm: 4px 4px 8px var(--sh-dark), -4px -4px 8px var(--sh-light-in);
+	--shadow-md: 6px 6px 12px var(--sh-dark), -6px -6px 12px var(--sh-light);
+	--shadow-lg: 12px 12px 24px var(--sh-dark), -10px -10px 20px var(--sh-light);
+	--shadow-in: inset 3px 3px 6px var(--sh-dark), inset -3px -3px 6px var(--sh-light-in);
+	--shadow-in-lg: inset 4px 4px 8px var(--sh-dark), inset -4px -4px 8px var(--sh-light-in);
+	--shadow-accent: 7px 7px 14px var(--sh-accent-dark), -4px -4px 10px var(--sh-accent-light);
+	--shadow-accent-sm: 5px 5px 10px var(--sh-accent-dark), -3px -3px 8px var(--sh-accent-light);
+	--shadow-brand: 5px 5px 10px var(--sh-dark), -5px -5px 10px var(--sh-light);
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+	margin: 0;
+	background: var(--bg);
+	color: var(--ink);
+	font-family: "Plus Jakarta Sans", sans-serif;
+	-webkit-font-smoothing: antialiased;
+	transition: background 0.25s ease, color 0.25s ease;
+}
+a { color: inherit; text-decoration: none; }
+::selection { background: var(--accent); color: var(--on-accent); }
+:focus-visible { outline: 2px solid var(--accent-text); outline-offset: 3px; }
+
+@media (prefers-reduced-motion: reduce) {
+	html { scroll-behavior: auto; }
+	body { transition: none; }
+}

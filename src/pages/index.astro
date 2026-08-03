@@ -1,64 +1,84 @@
 ---
 import "../styles/fonts.css";
+import "../styles/theme.css";
+import ThemeScript from "../components/ThemeScript.astro";
+import ThemeToggle from "../components/ThemeToggle.astro";
 
 const cfBeaconToken = import.meta.env.PUBLIC_CF_BEACON_TOKEN;
 const cfBeaconConfig = cfBeaconToken ? JSON.stringify({ token: cfBeaconToken }) : null;
 
+const email = "studios.ongear@gmail.com";
+const ctaLabel = "Hablemos de tu proyecto";
+const showRoadmap = true;
+
 const projects = [
 	{
-		number: "01",
 		name: "Puntual",
-		tag: "Control horario",
+		kicker: "Pruebas internas · Control horario",
 		copy: "Un sistema pensado para que fichar sea simple, fiable y útil para equipos pequeños.",
-		status: "Pruebas internas",
-		accent: "teal",
 		image: "/recursos/puntual-graphic.png",
-		landing: "https://www.puntualpro.com/",
-		panel: "https://www.puntualpro.com/app/",
-		highlights: ["Offline-first", "Modo kiosco", "Informes claros"],
+		tags: ["Offline-first", "Modo kiosco", "Informes claros"],
+		links: [
+			{ label: "Landing", href: "https://www.puntualpro.com/" },
+			{ label: "Panel", href: "https://www.puntualpro.com/app/" },
+		],
 	},
 	{
-		number: "02",
-		name: "Farm CEO Tycoon",
-		tag: "Juego para Android",
-		copy: "Un idle tycoon de gestión agrícola con progresión constante, eventos dinámicos y foco total en experiencia móvil.",
-		status: "Disponible en Google Play",
-		accent: "fire",
-		image: "/recursos/farm-ceo-tycoon-cover.png",
-		playUrl: "https://play.google.com/store/apps/details?id=com.OnGearStudio.FarmCEOTycoonIdleEmpire&utm_source=emea_Med",
-		highlights: ["500+ descargas", "Eventos dinámicos", "Actualizaciones activas"],
-	},
-	{
-		number: "03",
 		name: "Cuánto Vale Mi PC",
-		tag: "Herramienta web",
+		kicker: "En producción · Herramienta web",
 		copy: "Tasador web para estimar con criterio el valor real de componentes y PCs de segunda mano.",
-		status: "En producción",
-		accent: "ice",
 		image: "/recursos/cuantovalemipc.png",
-		landing: "https://cuantovalemipc.com",
-		highlights: ["136 componentes", "Mercados internacionales", "Guías de compra"],
+		tags: ["136 componentes", "Mercados intl.", "Guías de compra"],
+		links: [{ label: "Visitar", href: "https://cuantovalemipc.com" }],
 	},
 	{
-		number: "04",
-		name: "Trámites de Extranjería",
-		tag: "Guía y seguimiento",
-		copy: "Una plataforma para entender trámites, preparar documentación y avanzar con menos ruido.",
-		status: "En desarrollo",
-		accent: "coral",
-		plannedDomain: "TramitesEuropa.com",
-		highlights: ["Guía paso a paso", "Seguimiento claro", "Próximo lanzamiento"],
+		name: "Farm CEO Tycoon",
+		kicker: "Google Play · Juego Android",
+		copy: "Un idle tycoon de gestión agrícola con progresión constante, eventos dinámicos y foco en móvil.",
+		image: "/recursos/farm-ceo-tycoon-cover.png",
+		tags: ["500+ descargas", "Eventos dinámicos", "Activo"],
+		links: [
+			{
+				label: "Google Play",
+				href: "https://play.google.com/store/apps/details?id=com.OnGearStudio.FarmCEOTycoonIdleEmpire&utm_source=emea_Med",
+			},
+		],
 	},
+	{
+		name: "Trámites de Extranjería",
+		kicker: "En desarrollo · Guía y seguimiento",
+		copy: "Una plataforma para entender trámites, preparar documentación y avanzar con menos ruido.",
+		placeholder: "TramitesEuropa.com",
+		tags: ["Guía paso a paso", "Seguimiento claro"],
+		note: "Próximo lanzamiento: TramitesEuropa.com",
+	},
+];
+
+const steps = [
+	{ number: "01", title: "Descubrimiento", copy: "Entender el problema real antes de tocar código." },
+	{ number: "02", title: "Diseño", copy: "Arquitectura, mensajes claros y una narración útil." },
+	{ number: "03", title: "Desarrollo", copy: "Construcción con foco en mantenibilidad y crecimiento." },
+	{ number: "04", title: "Lanzamiento & soporte", copy: "Despliegue y acompañamiento tras publicar." },
+];
+
+const stack = ["Astro", "React", "Node.js", "Kotlin / Android", "Unity", "Firebase"];
+
+const services = [
+	"Páginas web corporativas",
+	"Landing pages que convierten",
+	"Paneles de gestión",
+	"Soluciones web a medida",
 ];
 ---
 
 <html lang="es">
 	<head>
 		<meta charset="utf-8" />
+		<ThemeScript />
 		<link rel="icon" type="image/png" href="/icono-grande.png" />
-		<meta name="viewport" content="width=device-width" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
 		<meta name="description" content="Ongear Studios crea webs, aplicaciones, herramientas digitales y juegos con propósito." />
-		<meta name="theme-color" content="#0b0b0b" />
+		<meta name="theme-color" content="#e9e6e0" />
 		<meta name="robots" content="index,follow" />
 		<link rel="canonical" href="https://www.ongearstudios.com/" />
 		<meta property="og:type" content="website" />
@@ -131,201 +151,418 @@ const projects = [
 		<title>Ongear Studios | Tecnología que convierte ideas en soluciones</title>
 	</head>
 	<body>
-		<div class="noise" aria-hidden="true"></div>
-		<header class="site-header shell">
+		<a class="skip-link" href="#top">Saltar al contenido</a>
+
+		<nav class="nav" aria-label="Navegación principal">
 			<a class="brand" href="#top" aria-label="Ongear Studios, inicio">
-				<span class="brand-mark">O</span>
-				<span>Ongear <b>Studios</b></span>
+				<span class="brand-mark">OS</span>
+				<span class="brand-name">Ongear <span>Studios</span></span>
 			</a>
-			<button class="menu-toggle" type="button" data-menu-toggle aria-expanded="false" aria-controls="site-nav">
-				<span></span>
-				<span></span>
-				<span></span>
-				<span class="sr-only">Abrir menú</span>
-			</button>
-			<nav id="site-nav" class="site-nav" data-mobile-nav aria-label="Navegación principal">
-				<a href="#projects">Proyectos</a>
-				<a href="#services">Servicios</a>
-				<a href="#about">El estudio</a>
-				<a href="/privacidad">Privacidad</a>
-				<a href="/cookies">Cookies</a>
-				<a class="nav-contact" href="mailto:studios.ongear@gmail.com">Contacto <span>↗</span></a>
-			</nav>
-		</header>
+			<div class="nav-links">
+				<a href="#proyectos">Proyectos</a>
+				<a href="#servicios">Servicios</a>
+				<a href="#proceso">Proceso</a>
+				<a href="#contacto">Contacto</a>
+			</div>
+			<div class="nav-actions">
+				<ThemeToggle />
+				<a class="btn btn-primary btn-sm" href={`mailto:${email}`}>{ctaLabel} ↗</a>
+			</div>
+		</nav>
 
-		<main id="top">
-			<section class="hero shell">
+		<main>
+			<section class="hero" id="top">
 				<div class="hero-copy">
-					<p class="eyebrow"><span class="pulse"></span> Estudio digital independiente · León, España</p>
-					<h1>Diseñamos productos digitales que <em>resuelven problemas reales.</em></h1>
-					<p class="hero-intro">Creamos webs, apps y herramientas a medida para empresas y proyectos que necesitan crecer con claridad, sin ruido y con foco en lo útil.</p>
+					<p class="kicker">Estudio de desarrollo de software — León, España</p>
+					<h1>Construimos productos digitales que <span>resuelven problemas reales.</span></h1>
+					<p class="lead">
+						Diseñamos y desarrollamos webs, apps móviles y juegos con un enfoque claro: útil primero,
+						bonito después. Sin plantillas genéricas.
+					</p>
 					<div class="hero-actions">
-						<a class="button button-primary" href="#contact">Hablemos de tu idea <span>↗</span></a>
-						<a class="text-link" href="#projects">Ver proyectos <span>↓</span></a>
+						<a class="btn btn-primary" href={`mailto:${email}`}>{ctaLabel}</a>
+						<a class="btn btn-soft" href="#proyectos">Ver proyectos ↓</a>
 					</div>
-					<div class="hero-highlights">
-						<span>Webs y apps</span>
-						<span>Diseño + desarrollo</span>
-						<span>Enfoque útil</span>
+					<div class="chips">
+						<span class="chip">Webs & Apps</span>
+						<span class="chip">Diseño + desarrollo</span>
+						<span class="chip">Enfoque útil</span>
 					</div>
 				</div>
-				<div class="hero-art" aria-label="Icono de Ongear Studios">
-					<div class="art-ring ring-one"></div>
-					<div class="art-ring ring-two"></div>
-					<img src="/recursos/ongear-hero.png" alt="Engranaje en llamas de Ongear Studios" width="640" height="640" loading="eager" decoding="async" fetchpriority="high" />
-					<span class="art-label label-top">BUILD / SHIP / REPEAT</span>
-					<span class="art-label label-bottom">DIGITAL PRODUCTS — 01</span>
+				<div class="hero-art">
+					<div class="hero-frame">
+						<img
+							src="/recursos/ongear-hero.png"
+							alt="Engranaje en llamas, identidad de Ongear Studios"
+							width="640"
+							height="640"
+							loading="eager"
+							decoding="async"
+							fetchpriority="high"
+						/>
+					</div>
 				</div>
 			</section>
 
-			<section class="ticker" aria-label="Áreas de trabajo">
-				<div class="ticker-track"><div class="ticker-group"><span>WEB</span><i>✦</i><span>APPS</span><i>✦</i><span>TOOLS</span><i>✦</i><span>GAMES</span><i>✦</i></div><div class="ticker-group" aria-hidden="true"><span>WEB</span><i>✦</i><span>APPS</span><i>✦</i><span>TOOLS</span><i>✦</i><span>GAMES</span><i>✦</i></div></div>
-			</section>
+			<section class="section" id="proyectos">
+				<p class="section-kicker">01 — Proyectos</p>
+				<h2>Ideas en movimiento.</h2>
+				<p class="section-note">
+					Proyectos reales, problemas concretos y productos que ayudan a resolverlos con más claridad
+					y menos fricción.
+				</p>
 
-			<section class="section shell" id="projects">
-				<div class="section-heading">
-					<div><p class="eyebrow">01 / Proyectos y herramientas</p><h2>Ideas en<br /><em>movimiento.</em></h2></div>
-					<p class="section-note">Proyectos reales, problemas concretos y productos que ayudan a resolverlos con más claridad y menos fricción.</p>
-				</div>
 				<div class="project-grid">
 					{projects.map((project) => (
-						<article class={`project-card ${project.accent}`}>
-							<div class="project-card__inner">
-								{project.image && (
-									<div class="project-card__image-wrap">
-										<img class="project-image" src={project.image} alt={`Vista del proyecto ${project.name}`} width="1200" height="630" loading="lazy" decoding="async" />
-									</div>
-								)}
-								<div class="project-top">
-									<span class="project-number">{project.number}</span>
-									<span class="status"><span></span>{project.status}</span>
+						<article class="card project-card">
+							{project.image ? (
+								<div class="project-media">
+									<img
+										src={project.image}
+										alt={`Vista del proyecto ${project.name}`}
+										width="1200"
+										height="630"
+										loading="lazy"
+										decoding="async"
+									/>
 								</div>
-								<div class="project-body">
-									<p class="project-tag">{project.tag}</p>
-									<h3>{project.name}</h3>
-									<p>{project.copy}</p>
-									<ul class="project-highlights">
-										{project.highlights.map((highlight) => <li>{highlight}</li>)}
-									</ul>
+							) : (
+								<div class="project-media project-media--empty" aria-hidden="true">
+									<span>{project.placeholder}</span>
 								</div>
-								<div class="project-card__footer">
-									{project.landing ? (
-										<div class="project-links">
-											<a class="card-link" href={project.landing} target="_blank" rel="noreferrer">{project.panel ? 'Landing' : 'Visitar'} <span>↗</span></a>
-											{project.panel && <a class="card-link" href={project.panel} target="_blank" rel="noreferrer">Panel <span>↗</span></a>}
-										</div>
-									) : project.playUrl ? (
-										<a class="card-link" href={project.playUrl} target="_blank" rel="noreferrer">Google Play <span>↗</span></a>
-									) : (
-										<div class="project-links">
-											<a class="card-link" href="#contact" aria-label={`Conocer más sobre ${project.name}`}>Ver proyecto <span>↗</span></a>
-											{project.plannedDomain && <span class="planned-domain">Dominio previsto: {project.plannedDomain}</span>}
-										</div>
-									)}
-								</div>
+							)}
+							<p class="project-kicker">{project.kicker}</p>
+							<h3>{project.name}</h3>
+							<p class="project-copy">{project.copy}</p>
+							<div class="chips chips--sm">
+								{project.tags.map((tag) => <span class="chip chip--inset">{tag}</span>)}
 							</div>
+							{project.links ? (
+								<div class="project-links">
+									{project.links.map((link) => (
+										<a href={link.href} target="_blank" rel="noopener">{link.label} ↗</a>
+									))}
+								</div>
+							) : (
+								<p class="project-note">{project.note}</p>
+							)}
 						</article>
 					))}
 				</div>
-				<div class="project-tools-grid" aria-label="Herramientas y enfoque del estudio">
-					<article class="tool-card tool-card--main">
-						<p class="tool-kicker">Herramientas</p>
-						<h4>Un stack flexible para cada contexto</h4>
-						<p>Desde producto y UX hasta desarrollo y despliegue, cada proyecto se construye con la herramienta más útil para el problema real.</p>
-					</article>
-					<article class="tool-card">
-						<h4>Diseño y estrategia</h4>
-						<p>Investigación, arquitectura, mensajes claros y una narración que ayude a decidir.</p>
-					</article>
-					<article class="tool-card">
-						<h4>Desarrollo & entrega</h4>
-						<p>Astro, React, apps y sistemas pensados para ser sencillos de mantener y crecer.</p>
-					</article>
+			</section>
+
+			<section class="section section--split" id="servicios">
+				<div class="split-main">
+					<p class="section-kicker">02 — Para tu negocio</p>
+					<h2>Tu idea merece algo más que una plantilla.</h2>
+					<p class="section-note">
+						Diseñamos y desarrollamos páginas web profesionales, landing pages y herramientas
+						digitales adaptadas a cada negocio, producto o necesidad.
+					</p>
+					<ul class="service-list">
+						{services.map((service) => <li>{service}</li>)}
+					</ul>
+				</div>
+				<aside class="card cta-card">
+					<h3>¿Tienes un proyecto en mente?</h3>
+					<p>Cuéntanos qué necesitas y te decimos, sin rodeos, cómo lo abordaríamos.</p>
+					<a class="btn btn-primary" href={`mailto:${email}`}>Solicitar una web ↗</a>
+				</aside>
+			</section>
+
+			<section class="section" id="proceso">
+				<p class="section-kicker">03 — Cómo trabajamos</p>
+				<h2>Un stack flexible para cada contexto.</h2>
+				<div class="step-grid">
+					{steps.map((step) => (
+						<article class="card step-card">
+							<p class="step-number">{step.number}</p>
+							<h3>{step.title}</h3>
+							<p>{step.copy}</p>
+						</article>
+					))}
+				</div>
+				<div class="chips">
+					{stack.map((item) => <span class="chip chip--inset">{item}</span>)}
 				</div>
 			</section>
 
-			<section class="service-band" id="services">
-				<div class="shell service-layout">
-					<div><p class="eyebrow">02 / Para tu negocio</p><h2>Tu idea merece<br /><em>algo más que una plantilla.</em></h2></div>
-					<div class="service-content"><p>Diseñamos y desarrollamos páginas web profesionales, landing pages y herramientas digitales adaptadas a cada negocio, producto o necesidad.</p><ul><li>Páginas web corporativas</li><li>Landing pages que convierten</li><li>Paneles de gestión</li><li>Soluciones web a medida</li></ul><a class="button button-light" href="mailto:studios.ongear@gmail.com">Solicitar una web <span>↗</span></a></div>
-				</div>
-			</section>
+			{showRoadmap && (
+				<section class="section" id="roadmap">
+					<p class="section-kicker">04 — Lo que viene</p>
+					<h2>El siguiente capítulo.</h2>
+					<article class="card roadmap-card">
+						<p class="roadmap-status">En desarrollo</p>
+						<h3>Facturación + gastos</h3>
+						<p>Una solución legal y sencilla para autónomos en España.</p>
+					</article>
+				</section>
+			)}
 
-			<section class="section shell future" id="about">
-				<div class="section-heading"><div><p class="eyebrow">03 / Lo que viene</p><h2>El siguiente<br /><em>capítulo.</em></h2></div><p class="section-note">Nuevas soluciones en construcción para autónomos, empresas y personas que necesitan avanzar con orden.</p></div>
-				<div class="future-grid"><article><span>03</span><h3>Facturación + gastos</h3><p>Una solución legal y sencilla para autónomos en España.</p><small>EN DESARROLLO</small></article></div>
+			<section class="section contact" id="contacto">
+				<p class="section-kicker">05 — Contacto</p>
+				<h2>¿Qué vamos a construir?</h2>
+				<p class="section-note">
+					Cuéntanos qué necesitas: una web, una herramienta o una idea todavía en bruto.
+				</p>
+				<a class="btn btn-primary btn-lg" href={`mailto:${email}`}>{email} ↗</a>
+				<p class="legal-note">
+					Consulta también <a href="/privacidad">Política de privacidad</a>,
+					<a href="/cookies">Política de cookies</a> y <a href="/aviso-legal">Aviso legal</a>.
+				</p>
 			</section>
-
-			<section class="contact shell" id="contact"><div><p class="eyebrow">04 / Contacto</p><h2>¿Qué vamos<br />a construir?</h2></div><div class="contact-copy"><p>Cuéntanos qué necesitas. Una web, una herramienta o una idea todavía en bruto.</p><a class="email-link" href="mailto:studios.ongear@gmail.com">studios.ongear@gmail.com <span>↗</span></a><p class="legal-note">Consulta también <a href="/privacidad">Política de privacidad</a>, <a href="/cookies">Política de cookies</a> y <a href="/aviso-legal">Aviso legal</a>.</p></div></section>
 		</main>
 
-		<footer class="site-footer shell"><span>© 2026 Ongear Studios</span><span>León, España</span><div class="footer-links"><a href="/aviso-legal">Aviso legal</a><a href="/privacidad">Privacidad</a><a href="/cookies">Cookies</a></div></footer>
-		<script>
-			const toggle = document.querySelector('[data-menu-toggle]');
-			const nav = document.querySelector('[data-mobile-nav]');
-
-			if (toggle && nav) {
-				const closeMenu = () => {
-					toggle.setAttribute('aria-expanded', 'false');
-					nav.classList.remove('is-open');
-					document.body.classList.remove('menu-open');
-				};
-
-				toggle.addEventListener('click', () => {
-					const isOpen = toggle.getAttribute('aria-expanded') === 'true';
-					toggle.setAttribute('aria-expanded', String(!isOpen));
-					nav.classList.toggle('is-open', !isOpen);
-					document.body.classList.toggle('menu-open', !isOpen);
-				});
-
-				nav.querySelectorAll('a').forEach((link) => {
-					link.addEventListener('click', closeMenu);
-				});
-			}
-		</script>
+		<footer class="footer">
+			<span>© 2026 Ongear Studios</span>
+			<span>León, España</span>
+			<div class="footer-links">
+				<a href="/aviso-legal">Aviso legal</a>
+				<a href="/privacidad">Privacidad</a>
+				<a href="/cookies">Cookies</a>
+			</div>
+		</footer>
 	</body>
 </html>
 
 <style>
-	:global(*) { box-sizing: border-box; }
-	:global(html) { scroll-behavior: smooth; }
-	:global(body) { margin: 0; background: #0b0b0b; color: #f4f0e8; font-family: 'DM Sans', sans-serif; }
-	:global(a) { color: inherit; text-decoration: none; }
-	:global(::selection) { background: #f25524; color: #0b0b0b; }
-	.noise { position: fixed; inset: 0; pointer-events: none; opacity: .035; z-index: 10; background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.8'/%3E%3C/svg%3E"); }
-	.shell { width: min(1180px, calc(100% - 64px)); margin: 0 auto; }
-	.site-header { align-items: center; display: flex; justify-content: space-between; padding: 27px 0; position: relative; z-index: 2; }
-	.brand { align-items: center; display: flex; font-family: 'Space Grotesk', sans-serif; font-size: 18px; gap: 10px; letter-spacing: -.04em; }.brand b { color: #f25524; font-weight: 500; }.brand-mark { align-items: center; border: 1px solid #f25524; border-radius: 50%; color: #f25524; display: inline-flex; font-size: 11px; height: 25px; justify-content: center; width: 25px; }
-	.site-nav { align-items: center; display: flex; gap: 34px; font-size: 13px; color: #9b9791; } .site-nav a { transition: color .2s; } .site-nav a:hover { color: #f4f0e8; }.nav-contact { border: 1px solid #383633; color: #f4f0e8; padding: 11px 16px; }.nav-contact span, .text-link span, .button span, .card-link span, .email-link span { color: #f25524; margin-left: 8px; }
-	.menu-toggle { align-items: center; background: transparent; border: 1px solid #383633; border-radius: 999px; display: none; flex-direction: column; gap: 4px; justify-content: center; padding: 10px; }
-	.menu-toggle span { background: #f4f0e8; display: block; height: 2px; width: 18px; }
-	.sr-only { clip: rect(0 0 0 0); clip-path: inset(50%); height: 1px; overflow: hidden; position: absolute; white-space: nowrap; width: 1px; }
-	.hero { align-items: center; display: grid; grid-template-columns: 1.04fr .96fr; min-height: 685px; padding: 68px 0 100px; }.hero-copy { position: relative; z-index: 1; }.eyebrow { color: #8c8983; font-size: 10px; letter-spacing: .16em; margin: 0 0 26px; text-transform: uppercase; }.pulse { background: #f25524; border-radius: 50%; box-shadow: 0 0 0 5px rgba(242,85,36,.13); display: inline-block; height: 6px; margin-right: 8px; width: 6px; }h1, h2, h3 { font-family: 'Space Grotesk', sans-serif; font-weight: 500; letter-spacing: -.07em; margin: 0; }h1 { font-size: clamp(54px, 6.7vw, 91px); line-height: .96; max-width: 700px; }h1 em, h2 em { color: #f25524; font-style: normal; }.hero-intro { color: #aaa6a0; font-size: 17px; line-height: 1.6; margin: 30px 0 34px; max-width: 450px; }.hero-actions { align-items: center; display: flex; gap: 28px; }.button { display: inline-block; font-size: 12px; letter-spacing: .02em; padding: 15px 19px; transition: transform .2s, background .2s; }.button:hover { transform: translateY(-2px); }.button-primary { background: #f25524; color: #0b0b0b; }.button-primary:hover { background: #ff7045; }.text-link { border-bottom: 1px solid #4a4844; color: #d6d1c9; font-size: 12px; padding-bottom: 7px; }.hero-art { align-items: center; display: flex; height: 530px; justify-content: center; position: relative; }.hero-art img { filter: drop-shadow(0 26px 38px rgba(242,85,36,.2)); max-height: 445px; max-width: 100%; object-fit: contain; position: relative; transform: rotate(-5deg); width: 450px; }.art-ring { border: 1px solid rgba(242,85,36,.22); border-radius: 50%; position: absolute; }.ring-one { height: 475px; width: 475px; }.ring-two { border-color: rgba(244,240,232,.11); height: 570px; width: 570px; }.art-label { color: #6c6964; font-family: 'Space Grotesk', sans-serif; font-size: 9px; letter-spacing: .14em; position: absolute; }.label-top { right: 8px; top: 55px; }.label-bottom { bottom: 56px; left: 18px; }
-	.ticker { border-bottom: 1px solid #282724; border-top: 1px solid #282724; overflow: hidden; white-space: nowrap; }.ticker-track { align-items: center; animation: slide 24s linear infinite; color: #817d77; display: flex; font-family: 'Space Grotesk', sans-serif; font-size: 12px; letter-spacing: .22em; width: max-content; }.ticker-group { align-items: center; display: flex; flex: 0 0 100vw; gap: 35px; justify-content: space-around; padding: 20px 35px; }.ticker i { color: #f25524; font-style: normal; }@keyframes slide { to { transform: translate3d(-50%, 0, 0); } }
-	.section { padding: 145px 0; }.section-heading { align-items: end; display: flex; justify-content: space-between; margin-bottom: 57px; }.section-heading h2, .service-band h2 { font-size: clamp(42px, 5vw, 67px); line-height: .96; }.section-note { color: #8f8b85; font-size: 14px; line-height: 1.6; margin: 0 0 3px; max-width: 295px; }.project-grid { display: grid; gap: 14px; grid-template-columns: repeat(3, 1fr); }.project-card { border: 1px solid #2f2d2a; display: flex; flex-direction: column; min-height: 380px; padding: 22px; transition: border-color .25s, transform .25s; }.project-card:hover { border-color: #f25524; transform: translateY(-6px); }.project-card.teal:hover { border-color: #59d2bd; }.project-card.ice:hover { border-color: #8ec7dd; }.project-top { display: flex; justify-content: space-between; }.project-number { color: #5f5b56; font-family: 'Space Grotesk', sans-serif; font-size: 12px; }.status { color: #8f8b85; font-size: 10px; }.status span { background: #f25524; border-radius: 50%; display: inline-block; height: 5px; margin-right: 6px; width: 5px; }.teal .status span { background: #59d2bd; }.project-body { margin-top: auto; }.project-tag { color: #f25524; font-size: 10px; letter-spacing: .13em; text-transform: uppercase; }.teal .project-tag { color: #59d2bd; }.ice .project-tag { color: #8ec7dd; }.project-body h3 { font-size: 33px; margin: 15px 0 13px; }.project-body > p:last-child { color: #918d87; font-size: 13px; line-height: 1.55; margin: 0; max-width: 260px; }.card-link { align-items: center; background: rgba(242,85,36,.08); border: 1px solid rgba(242,85,36,.45); color: #f4f0e8; display: inline-flex; font-size: 13px; font-weight: 600; justify-content: space-between; margin-top: 26px; min-height: 48px; padding: 12px 15px; transition: transform .2s ease, background .2s ease, border-color .2s ease; width: 100%; }.card-link:hover, .card-link:focus-visible { background: rgba(242,85,36,.18); border-color: #f25524; transform: translateY(-2px); }.card-link span { float: none; margin-left: 10px; }
-	.project-image { display: block; height: 92px; margin: -8px 0 20px; object-fit: contain; object-position: left center; width: 100%; }.project-card:has(.project-image) { min-height: 430px; }.project-links { display: grid; gap: 14px; grid-template-columns: 1fr 1fr; }.project-links .card-link { margin-top: 26px; }.planned-domain { align-self: end; border-top: 1px solid #2f2d2a; color: #817d77; font-size: 10px; grid-column: 1 / -1; letter-spacing: .04em; padding-top: 15px; }.coral .project-tag { color: #e88779; }.coral:hover { border-color: #e88779; }
-	.project-tools-grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 14px; margin-top: 14px; }
-	.tool-card { border: 1px solid #2f2d2a; background: linear-gradient(145deg, rgba(255,255,255,.03), rgba(255,255,255,.01)); padding: 24px; min-height: 170px; display: flex; flex-direction: column; justify-content: center; }
-	.tool-card--main { background: radial-gradient(circle at top left, rgba(242, 85, 36, 0.18), transparent 42%), linear-gradient(145deg, rgba(255,255,255,.04), rgba(255,255,255,.01)); }
-	.tool-kicker { color: #f25524; font-size: 11px; letter-spacing: .15em; text-transform: uppercase; margin: 0 0 10px; }
-	.tool-card h4 { font-family: 'Space Grotesk', sans-serif; font-size: 24px; letter-spacing: -.03em; margin: 0 0 12px; }
-	.tool-card p { color: #9b958f; font-size: 14px; line-height: 1.65; margin: 0; }
-	.service-band { background: #eee9df; color: #111110; padding: 115px 0; }.service-layout { display: grid; gap: 80px; grid-template-columns: 1.1fr .9fr; }.service-band .eyebrow { color: #77736c; }.service-band h2 em { color: #d94b22; }.service-content > p { font-size: 20px; line-height: 1.35; margin: 0 0 36px; max-width: 450px; }.service-content ul { border-top: 1px solid #c8c2b8; list-style: none; margin: 0 0 33px; padding: 0; }.service-content li { border-bottom: 1px solid #c8c2b8; font-size: 13px; padding: 13px 0; }.service-content li::before { color: #d94b22; content: '↗'; margin-right: 12px; }.button-light { background: #111110; color: #eee9df; }.button-light span { color: #f25524; }
-	.future { padding-bottom: 130px; }.future-grid { border-top: 1px solid #2f2d2a; display: grid; grid-template-columns: 1fr 1fr; }.future-grid article { min-height: 230px; padding: 24px 20px 20px 0; }.future-grid article + article { border-left: 1px solid #2f2d2a; padding-left: 35px; }.future-grid span { color: #f25524; font-family: 'Space Grotesk', sans-serif; font-size: 12px; }.future-grid h3 { font-size: 29px; margin: 50px 0 10px; }.future-grid p { color: #8f8b85; font-size: 13px; margin: 0; }.future-grid small { color: #5e5b57; display: block; font-size: 9px; letter-spacing: .16em; margin-top: 28px; }
-	.contact { align-items: end; border-top: 1px solid #2f2d2a; display: flex; justify-content: space-between; padding: 115px 0 140px; }.contact h2 { font-size: clamp(51px, 6vw, 82px); line-height: .9; }.contact-copy { max-width: 310px; }.contact-copy p { color: #96918a; font-size: 15px; line-height: 1.55; margin: 0 0 25px; }.email-link { border-bottom: 1px solid #f25524; display: inline-block; font-family: 'Space Grotesk', sans-serif; font-size: 15px; padding-bottom: 8px; }.site-footer { border-top: 1px solid #2f2d2a; color: #615e59; display: flex; font-size: 10px; justify-content: space-between; letter-spacing: .08em; padding: 24px 0 28px; text-transform: uppercase; }
-	@media (max-width: 760px) { .shell { width: min(100% - 38px, 550px); } .menu-toggle { display: inline-flex; } .site-nav { background: rgba(11, 11, 11, 0.96); border: 1px solid #2f2d2a; border-radius: 20px; box-shadow: 0 14px 50px rgba(0,0,0,.35); flex-direction: column; gap: 0; inset: calc(100% + 12px) 0 auto auto; padding: 16px; position: absolute; right: 0; transform: translateY(-8px); transition: opacity .2s ease, transform .2s ease; width: min(280px, calc(100vw - 38px)); z-index: 20; opacity: 0; pointer-events: none; } .site-nav.is-open { opacity: 1; pointer-events: auto; transform: translateY(0); } .site-nav a { border-bottom: 1px solid #2f2d2a; color: #f4f0e8; padding: 12px 0; width: 100%; } .site-nav a:last-child { border-bottom: 0; } .site-nav .nav-contact { border: 1px solid #383633; margin-top: 4px; text-align: center; } body.menu-open { overflow: hidden; } .hero { display: block; min-height: auto; padding: 65px 0 55px; }.hero-intro { font-size: 15px; }.hero-actions { align-items: flex-start; flex-direction: column; gap: 22px; }.hero-highlights { margin-top: 18px; }.hero-highlights span { font-size: 9px; padding: 7px 10px; }.hero-art { height: 375px; margin-top: 25px; }.hero-art img { max-height: 315px; width: 315px; }.ring-one { height: 320px; width: 320px; }.ring-two { height: 380px; width: 380px; }.label-top { right: 0; top: 20px; }.label-bottom { bottom: 10px; left: 0; }.section { padding: 90px 0; }.section-heading { align-items: flex-start; flex-direction: column; gap: 27px; margin-bottom: 35px; }.project-grid, .service-layout, .future-grid, .project-tools-grid { grid-template-columns: 1fr; }.project-card { min-height: 330px; }.project-links { grid-template-columns: 1fr; }.service-band { padding: 80px 0; }.service-layout { gap: 45px; }.service-content > p { font-size: 18px; }.future-grid article + article { border-left: 0; border-top: 1px solid #2f2d2a; padding-left: 0; }.contact { align-items: flex-start; flex-direction: column; gap: 45px; padding: 85px 0 100px; }.site-footer { flex-wrap: wrap; gap: 14px; } }
-	.hero-art img { animation: logo-float 6s ease-in-out infinite; }
-	.ring-one { animation: ring-spin 18s linear infinite; }
-	.ring-two { animation: ring-spin-reverse 25s linear infinite; }
-	.ticker-track { font-size: 15px; font-weight: 500; }
-	.ticker-group { letter-spacing: .18em; }
-	@keyframes logo-float { 0%, 100% { transform: translateY(0) rotate(-5deg); } 50% { transform: translateY(-12px) rotate(-2deg); } }
-	@keyframes ring-spin { to { transform: rotate(360deg); } }
-	@keyframes ring-spin-reverse { to { transform: rotate(-360deg); } }
-	.legal-note { color: #817d77; font-size: 12px; margin: 14px 0 0; }
-	.legal-note a { color: #d6d1c9; border-bottom: 1px solid #4a4844; }
-	.footer-links { display: inline-flex; gap: 16px; }
-	.footer-links a { color: #8f8b85; transition: color .2s ease; }
-	.footer-links a:hover { color: #f4f0e8; }
-	@media (prefers-reduced-motion: reduce) { .hero-art img, .ring-one, .ring-two, .ticker-track { animation: none; } }
+	h1, h2, h3 { margin: 0; font-weight: 800; letter-spacing: -0.6px; }
+
+	.skip-link {
+		position: absolute;
+		left: -9999px;
+		top: 0;
+		background: var(--accent);
+		color: var(--on-accent);
+		font-weight: 700;
+		padding: 12px 18px;
+		z-index: 100;
+	}
+	.skip-link:focus { left: 12px; top: 12px; }
+
+	/* Navegación */
+	.nav {
+		position: sticky;
+		top: 0;
+		z-index: 50;
+		background: var(--bg);
+		box-shadow: 0 1px 0 var(--hairline);
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		justify-content: space-between;
+		gap: 16px;
+		padding: 18px clamp(20px, 5vw, 64px);
+	}
+	.brand { display: flex; align-items: center; gap: 12px; }
+	.brand-mark {
+		width: 40px;
+		height: 40px;
+		border-radius: 12px;
+		background: var(--accent);
+		color: var(--on-accent);
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		font-weight: 800;
+		font-size: 14px;
+		box-shadow: var(--shadow-brand);
+	}
+	.brand-name { font-weight: 700; font-size: 18px; letter-spacing: -0.2px; }
+	.brand-name span { font-weight: 500; }
+	.nav-links {
+		display: flex;
+		flex-wrap: wrap;
+		gap: clamp(16px, 3vw, 34px);
+		font-size: 14px;
+		font-weight: 600;
+		color: var(--muted);
+	}
+	.nav-links a { padding: 6px 0; transition: color 0.2s ease; }
+	.nav-links a:hover { color: var(--accent-text); }
+	.nav-actions { display: flex; align-items: center; gap: 14px; }
+
+	/* Botones */
+	.btn {
+		display: inline-block;
+		border-radius: 16px;
+		font-weight: 700;
+		font-size: 15px;
+		padding: 17px 30px;
+		transition: background 0.2s ease, transform 0.2s ease, color 0.2s ease;
+	}
+	.btn-primary { background: var(--accent); color: var(--on-accent); box-shadow: var(--shadow-accent); }
+	.btn-primary:hover { background: var(--accent-hover); transform: translateY(-1px); }
+	.btn-soft { color: var(--muted); box-shadow: var(--shadow-in-lg); }
+	.btn-soft:hover { color: var(--ink); }
+	.btn-sm { padding: 12px 22px; border-radius: 14px; font-size: 13.5px; box-shadow: var(--shadow-accent-sm); }
+	.btn-lg { padding: 18px 34px; font-size: 16px; word-break: break-word; }
+
+	/* Chips y tarjetas */
+	.chips { display: flex; flex-wrap: wrap; gap: 12px; }
+	.chips--sm { gap: 7px; }
+	.chip {
+		font-size: 13px;
+		font-weight: 600;
+		color: var(--muted);
+		padding: 9px 18px;
+		border-radius: 12px;
+		box-shadow: var(--shadow-out-sm);
+	}
+	.chip--inset { box-shadow: var(--shadow-in); }
+	.chips--sm .chip { font-size: 11px; padding: 5px 11px; border-radius: 8px; }
+	.card { border-radius: 22px; padding: 24px; box-shadow: var(--shadow-out); }
+
+	/* Hero */
+	.hero {
+		max-width: var(--shell);
+		margin: 0 auto;
+		padding: clamp(56px, 9vw, 110px) clamp(20px, 5vw, 64px) clamp(48px, 7vw, 90px);
+		display: flex;
+		flex-wrap: wrap;
+		gap: 48px;
+		align-items: center;
+	}
+	.hero-copy { flex: 1 1 480px; display: flex; flex-direction: column; gap: 26px; }
+	.kicker { margin: 0; font-size: 14px; font-weight: 600; color: var(--accent-text); letter-spacing: 0.3px; }
+	.hero h1 { font-size: clamp(38px, 5.2vw, 66px); line-height: 1.06; letter-spacing: -1.5px; }
+	.hero h1 span { color: var(--accent-text); }
+	.lead { margin: 0; font-size: clamp(16px, 1.6vw, 19px); line-height: 1.6; color: var(--muted); max-width: 560px; font-weight: 500; }
+	.hero-actions { display: flex; flex-wrap: wrap; gap: 18px; margin-top: 6px; }
+	.hero .chips { margin-top: 10px; }
+	.hero-art { flex: 1 1 380px; min-width: 280px; }
+	.hero-frame {
+		aspect-ratio: 4 / 3;
+		border-radius: 28px;
+		box-shadow: var(--shadow-lg);
+		background-image: repeating-linear-gradient(135deg, var(--pattern-a) 0 12px, var(--pattern-b) 12px 24px);
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		padding: 24px;
+	}
+	.hero-frame img {
+		max-width: 78%;
+		max-height: 100%;
+		object-fit: contain;
+		filter: drop-shadow(0 18px 26px var(--accent-glow));
+		animation: float 6s ease-in-out infinite;
+	}
+	@keyframes float {
+		0%, 100% { transform: translateY(0); }
+		50% { transform: translateY(-10px); }
+	}
+
+	/* Secciones */
+	.section {
+		max-width: var(--shell);
+		margin: 0 auto;
+		padding: 20px clamp(20px, 5vw, 64px) clamp(56px, 7vw, 90px);
+	}
+	.section-kicker {
+		margin: 0 0 10px;
+		font-size: 13px;
+		font-weight: 700;
+		color: var(--accent-text);
+		letter-spacing: 0.3px;
+		text-transform: uppercase;
+	}
+	.section h2 { font-size: clamp(28px, 3.4vw, 38px); max-width: 560px; }
+	.section-note { margin: 14px 0 40px; font-size: 16px; line-height: 1.6; color: var(--muted); max-width: 620px; }
+
+	/* Proyectos */
+	.project-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 26px; }
+	.project-card { display: flex; flex-direction: column; gap: 14px; transition: transform 0.2s ease; }
+	.project-card:hover { transform: translateY(-3px); }
+	.project-media {
+		height: 130px;
+		border-radius: 14px;
+		overflow: hidden;
+		background-image: repeating-linear-gradient(135deg, var(--pattern-a) 0 10px, var(--pattern-b) 10px 20px);
+		display: flex;
+		align-items: center;
+		justify-content: center;
+	}
+	.project-media img { width: 100%; height: 100%; object-fit: contain; padding: 10px; }
+	.project-media--empty span {
+		font-family: "JetBrains Mono", monospace;
+		font-size: 11px;
+		font-weight: 600;
+		color: var(--mono-ink);
+		letter-spacing: 0.3px;
+	}
+	.project-kicker { margin: 0; font-size: 11px; font-weight: 700; color: var(--accent-text); letter-spacing: 0.2px; text-transform: uppercase; }
+	.project-card h3 { font-size: 21px; }
+	.project-copy { margin: 0; font-size: 14px; color: var(--muted); line-height: 1.55; flex: 1; }
+	.project-links { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 4px; font-size: 13px; font-weight: 700; color: var(--accent-text); }
+	.project-links a { transition: color 0.2s ease; }
+	.project-links a:hover { color: var(--accent-text-hover); }
+	.project-note { margin: 4px 0 0; font-size: 13px; font-weight: 700; color: var(--mono-ink); }
+
+	/* Servicios */
+	.section--split { display: flex; flex-wrap: wrap; gap: 48px; align-items: center; }
+	.split-main { flex: 1 1 420px; }
+	.split-main .section-note { margin-bottom: 26px; }
+	.service-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 12px; }
+	.service-list li { display: flex; align-items: center; gap: 12px; font-size: 15px; font-weight: 600; }
+	.service-list li::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); flex: none; }
+	.cta-card { flex: 1 1 320px; min-width: 260px; padding: 32px; border-radius: 24px; display: flex; flex-direction: column; gap: 18px; align-items: flex-start; }
+	.cta-card h3 { font-size: 17px; font-weight: 700; }
+	.cta-card p { margin: 0; font-size: 14px; line-height: 1.6; color: var(--muted); }
+	.cta-card .btn { padding: 15px 26px; border-radius: 14px; font-size: 14px; box-shadow: var(--shadow-accent-sm); }
+
+	/* Proceso */
+	.step-grid { display: flex; flex-wrap: wrap; gap: 20px; margin: 32px 0 36px; }
+	.step-card { flex: 1 1 200px; padding: 22px; border-radius: 18px; box-shadow: var(--shadow-md); }
+	.step-number { margin: 0 0 8px; font-size: 13px; font-weight: 700; color: var(--accent-text); }
+	.step-card h3 { font-size: 16px; font-weight: 700; margin-bottom: 6px; }
+	.step-card p { margin: 0; font-size: 13.5px; color: var(--muted); line-height: 1.5; }
+
+	/* Roadmap */
+	.roadmap-card { max-width: 480px; border-radius: 20px; display: flex; flex-direction: column; gap: 10px; }
+	.roadmap-status { margin: 0; font-size: 12px; font-weight: 700; color: var(--mono-ink); text-transform: uppercase; letter-spacing: 0.3px; }
+	.roadmap-card h3 { font-size: 19px; }
+	.roadmap-card p { margin: 0; font-size: 14px; color: var(--muted); line-height: 1.55; }
+
+	/* Contacto */
+	.contact {
+		max-width: 900px;
+		text-align: center;
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		gap: 22px;
+		padding-bottom: clamp(70px, 9vw, 110px);
+	}
+	.contact h2 { font-size: clamp(30px, 4vw, 44px); letter-spacing: -0.8px; }
+	.contact .section-note { margin: 0; max-width: 480px; }
+	.legal-note { margin: 0; font-size: 13px; color: var(--muted); }
+	.legal-note a { font-weight: 600; border-bottom: 1px solid var(--rule); }
+	.legal-note a:hover { color: var(--accent-text); }
+
+	/* Pie */
+	.footer {
+		padding: 26px clamp(20px, 5vw, 64px);
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: space-between;
+		gap: 10px;
+		font-size: 12.5px;
+		color: var(--footer-ink);
+		box-shadow: 0 -1px 0 var(--hairline);
+	}
+	.footer-links { display: inline-flex; flex-wrap: wrap; gap: 16px; }
+	.footer-links a:hover { color: var(--accent-text); }
+
+	@media (max-width: 640px) {
+		.nav { gap: 12px; padding: 14px 20px; }
+		.nav-links { order: 3; width: 100%; justify-content: space-between; gap: 12px; }
+		.btn { padding: 15px 24px; }
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		:global(html) { scroll-behavior: auto; }
+		.hero-frame img { animation: none; }
+		.project-card:hover, .btn-primary:hover { transform: none; }
+	}
 </style>
